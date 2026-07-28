@@ -1,0 +1,241 @@
+/* Smart Checkout Widget — scoped styles
+   All rules are namespaced under .scw-root so this can be dropped into
+   any host page without leaking into or being overridden by host CSS. */
+
+.scw-root {
+  --scw-ink: #14213D;
+  --scw-ink-soft: #4A5568;
+  --scw-muted: #8A93A6;
+  --scw-border: #E3E7EF;
+  --scw-surface: #FFFFFF;
+  --scw-bg: #F7F8FA;
+  --scw-accent: #0F6E56;
+  --scw-accent-hover: #0B5A46;
+  --scw-accent-soft: #E4F3EE;
+  --scw-error: #B3261E;
+  --scw-error-soft: #FBEAE9;
+  --scw-radius: 12px;
+  --scw-radius-sm: 8px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--scw-ink);
+  max-width: 420px;
+  box-sizing: border-box;
+}
+.scw-root * { box-sizing: border-box; }
+
+.scw-card {
+  background: var(--scw-surface);
+  border: 1px solid var(--scw-border);
+  border-radius: var(--scw-radius);
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.04);
+}
+
+.scw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.scw-title { font-size: 15px; font-weight: 600; margin: 0; }
+.scw-amount { font-size: 20px; font-weight: 700; }
+.scw-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--scw-muted);
+}
+
+/* Saved card — one-click row */
+.scw-saved-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--scw-border);
+  border-radius: var(--scw-radius-sm);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.scw-saved-card:hover { border-color: var(--scw-accent); background: var(--scw-accent-soft); }
+.scw-saved-card.scw-selected { border-color: var(--scw-accent); background: var(--scw-accent-soft); }
+
+.scw-brand-badge {
+  width: 36px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--scw-ink);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.scw-brand-badge.scw-visa { background: #1A1F71; }
+.scw-brand-badge.scw-mastercard { background: #EB001B; }
+
+.scw-card-meta { flex: 1; min-width: 0; }
+.scw-card-number { font-size: 14px; font-weight: 500; }
+.scw-card-sub { font-size: 12px; color: var(--scw-muted); margin-top: 1px; }
+
+.scw-link-btn {
+  background: none;
+  border: none;
+  color: var(--scw-accent);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 12px;
+}
+.scw-link-btn:hover { text-decoration: underline; }
+
+/* Form fields */
+.scw-field { margin-bottom: 14px; }
+.scw-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--scw-ink-soft);
+  margin-bottom: 6px;
+}
+.scw-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--scw-border);
+  border-radius: var(--scw-radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--scw-ink);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.scw-field input:focus {
+  border-color: var(--scw-accent);
+  box-shadow: 0 0 0 3px var(--scw-accent-soft);
+}
+.scw-field input.scw-invalid { border-color: var(--scw-error); }
+.scw-field-error {
+  font-size: 12px;
+  color: var(--scw-error);
+  margin-top: 4px;
+  display: none;
+}
+.scw-field-error.scw-show { display: block; }
+.scw-row { display: flex; gap: 12px; }
+.scw-row .scw-field { flex: 1; }
+
+.scw-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--scw-ink-soft);
+  margin: 4px 0 18px;
+}
+.scw-checkbox-row input { width: 15px; height: 15px; accent-color: var(--scw-accent); }
+
+/* Primary button */
+.scw-pay-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--scw-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--scw-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s ease, transform .05s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.scw-pay-btn:hover { background: var(--scw-accent-hover); }
+.scw-pay-btn:active { transform: scale(0.99); }
+.scw-pay-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.scw-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: scw-spin .6s linear infinite;
+  display: none;
+}
+.scw-pay-btn.scw-loading .scw-spinner { display: inline-block; }
+.scw-pay-btn.scw-loading .scw-pay-label { opacity: .85; }
+@keyframes scw-spin { to { transform: rotate(360deg); } }
+
+/* Status / success states */
+.scw-status {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+.scw-status-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--scw-accent-soft);
+  color: var(--scw-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 22px;
+}
+.scw-status-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.scw-status-sub { font-size: 13px; color: var(--scw-muted); }
+
+/* OTP modal (in-flow overlay, not position:fixed — see widget host constraints) */
+.scw-modal-overlay {
+  min-height: 320px;
+  background: rgba(20, 33, 61, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--scw-radius);
+}
+.scw-modal {
+  background: var(--scw-surface);
+  border-radius: var(--scw-radius);
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 8px 24px rgba(20,33,61,0.18);
+}
+.scw-modal h3 { font-size: 15px; margin: 0 0 4px; }
+.scw-modal p { font-size: 13px; color: var(--scw-ink-soft); margin: 0 0 16px; }
+.scw-otp-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 20px;
+  letter-spacing: 6px;
+  text-align: center;
+  border: 1px solid var(--scw-border);
+  border-radius: var(--scw-radius-sm);
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+.scw-dev-banner {
+  background: #FFF7E6;
+  border: 1px dashed #E0AE3A;
+  color: #7A5A0A;
+  font-size: 11px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.scw-analytics-hint {
+  font-size: 11px;
+  color: var(--scw-muted);
+  text-align: center;
+  margin-top: 14px;
+}
